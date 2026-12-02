@@ -3,6 +3,7 @@
 <head>
   <base target="_top">
   <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <style>
     :root { --rojo:#9e1c1c; --verde:#3f5c3a; --crema:#fcf4e0; }
     * { box-sizing: border-box; }
@@ -11,12 +12,12 @@
 
     /* ===== MARCO TARTÁN (orilla, claro) ===== */
     .marco {
-      min-height: 100vh; padding: 24px;
+      min-height: 100vh; padding: 16px;
       display: flex; align-items: center; justify-content: center;
       background-color: #30492f;
       background-image: url("data:image/png;base64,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");
       background-repeat: repeat;
-      background-size: 72px auto;
+      background-size: 104px auto;
     }
 
     /* ===== PANEL CREMA ONDULADO ===== */
